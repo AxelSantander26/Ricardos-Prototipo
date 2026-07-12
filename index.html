@@ -7,389 +7,556 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
+    /* ===== RESET Y BASE ===== */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #ffffff;
-      color: #111827;
-      height: 100vh;
-      overflow: hidden;
-    }
-
     :root {
       --primary: #780115;
       --primary-dark: #5a000f;
       --primary-light: #fce7e7;
+      --primary-hover: #8a001a;
       --accent: #f7b638;
       --accent-dark: #e0a010;
       --accent-light: #fef7e0;
-      --gray-bg: #faf9f8;
-      --border-light: #d1d5db;     /* más oscuro que antes */
-      --border-strong: #9ca3af;    /* borde fuerte para contraste */
-      --text-main: #111827;
-      --text-muted: #4b5563;
-      --text-light: #6b7280;
-      --success: #16a34a;
-      --success-bg: #f0fdf4;
-      --warning: #f59e0b;
-      --warning-bg: #fff7ed;
-      --info: #2563eb;
-      --info-bg: #eff6ff;
-      --shadow-panel: -4px 0 20px rgba(0, 0, 0, 0.1);
+      
+      /* ✅ MEJORA: Grises más oscuros para mejor contraste */
+      --gray-bg: #f6f4f2;
+      --border-light: #b0b8c4;
+      --border-strong: #7a8390;
+      --border-heavy: #4a5560;
+      
+      /* ✅ MEJORA: Textos más oscuros */
+      --text-main: #0d121c;
+      --text-muted: #2d3748;
+      --text-light: #4a5568;
+      --text-white: #ffffff;
+      
+      --success: #0e8a3a;
+      --success-bg: #e6f7ee;
+      --success-border: #8dd4b0;
+      --warning: #d48c0b;
+      --warning-bg: #fff7e6;
+      --warning-border: #f5d78a;
+      --info: #1a56db;
+      --info-bg: #e6edfb;
+      --info-border: #9bb6f5;
+      
+      /* ✅ MEJORA: Sombras más profundas */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: -6px 0 30px rgba(0, 0, 0, 0.12);
+      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+      
+      /* ✅ NUEVO: Radios consistentes */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
     }
 
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0eeeb;
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== SCROLLBAR MEJORADA ===== */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e8e5e2; border-radius: var(--radius-full); }
+    ::-webkit-scrollbar-thumb { background: #b0b8c4; border-radius: var(--radius-full); }
+    ::-webkit-scrollbar-thumb:hover { background: #8a939f; }
+
+    /* ===== APP LAYOUT ===== */
     .app {
       display: flex;
       flex-direction: column;
       height: 100vh;
       overflow: hidden;
+      background: #f8f6f4;
     }
 
+    /* ===== TOPBAR ===== */
     .topbar {
       background: white;
       border-bottom: 2px solid var(--border-light);
-      padding: 0 28px;
-      height: 64px;
+      padding: 0 32px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
     .logo-area {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .logo-icon {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       background: var(--primary);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
-      font-size: 20px;
+      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(120, 1, 21, 0.3);
     }
     .logo-text {
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.3px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.4px;
+      color: var(--text-main);
     }
     .logo-text span {
       color: var(--primary);
     }
     .date-badge {
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 500;
       color: var(--text-muted);
       background: var(--gray-bg);
-      padding: 6px 12px;
-      border-radius: 30px;
-      border: 1px solid var(--border-light);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-light);
+      letter-spacing: 0.2px;
     }
     .user-area {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 16px;
+    }
+    .user-area i {
+      font-size: 34px;
+      color: var(--primary);
+    }
+    .user-area span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--gray-bg);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-light);
     }
 
+    /* ===== NAV TABS ===== */
     .nav-tabs {
       display: flex;
-      gap: 8px;
-      padding: 0 28px;
+      gap: 4px;
+      padding: 0 32px;
       background: white;
       border-bottom: 2px solid var(--border-light);
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
     .tab-btn {
-      padding: 12px 24px;
-      font-size: 14px;
+      padding: 14px 28px;
+      font-size: 15px;
       font-weight: 600;
       background: transparent;
       border: none;
+      border-bottom: 3px solid transparent;
       cursor: pointer;
-      color: var(--text-muted);
-      border-radius: 12px 12px 0 0;
-      transition: all 0.15s;
+      color: var(--text-light);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      transition: all 0.2s ease;
       font-family: inherit;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: -2px;
     }
-    .tab-btn i { font-size: 16px; }
+    .tab-btn i { font-size: 18px; }
     .tab-btn.active {
       color: var(--primary);
-      border-bottom: 3px solid var(--primary);
+      border-bottom-color: var(--primary);
       background: var(--primary-light);
     }
     .tab-btn:hover:not(.active) {
       background: var(--gray-bg);
-      color: #374151;
+      color: var(--text-main);
     }
 
+    /* ===== MAIN VIEW ===== */
     .main-view {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 28px;
-      background: #ffffff;
+      padding: 28px 32px;
+      background: #f8f6f4;
     }
 
+    /* ===== MESAS GRID ===== */
     .grid-mesas {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 18px;
     }
     .mesa-card {
       background: white;
       border: 2px solid var(--border-light);
-      border-radius: 16px;
-      padding: 18px 12px;
+      border-radius: var(--radius-md);
+      padding: 22px 14px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
     }
-    .mesa-card:active { transform: scale(0.98); }
-    .mesa-card:hover { background: #fafafa; border-color: var(--border-strong); }
+    .mesa-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .mesa-card:active { transform: scale(0.97); }
+    .mesa-card i.fa-chair {
+      font-size: 28px;
+      color: var(--primary);
+    }
     .mesa-num {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 800;
       color: var(--text-main);
-      margin: 8px 0 4px;
+      margin: 10px 0 6px;
     }
     .estado-badge {
       display: inline-block;
-      padding: 4px 12px;
-      border-radius: 40px;
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid transparent;
+      padding: 5px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
     }
-    .estado-ocupada { background: var(--warning-bg); color: #9a3412; border-color: #fed7aa; }
-    .estado-libre { background: var(--success-bg); color: var(--success); border-color: #bbf7d0; }
+    .estado-ocupada {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+    .estado-libre {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
 
+    /* ===== PANEL LATERAL ===== */
     .panel-side {
       position: fixed;
       top: 0;
       right: 0;
-      width: 420px;
-      max-width: 90vw;
+      width: 460px;
+      max-width: 92vw;
       height: 100vh;
       background: white;
-      box-shadow: var(--shadow-panel);
+      box-shadow: var(--shadow-lg);
       z-index: 1000;
       transform: translateX(100%);
-      transition: transform 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       border-left: 2px solid var(--border-light);
     }
     .panel-side.open { transform: translateX(0); }
     .panel-header {
-      padding: 20px 24px;
+      padding: 22px 28px;
       border-bottom: 2px solid var(--border-light);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: #faf8f6;
     }
-    .panel-header h3 { font-size: 18px; font-weight: 700; }
-    .panel-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
-    .panel-footer { padding: 20px 24px; border-top: 2px solid var(--border-light); background: white; }
+    .panel-header h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .panel-header h3 i {
+      color: var(--primary);
+      margin-right: 10px;
+    }
+    .panel-header button {
+      background: var(--gray-bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-full);
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-muted);
+    }
+    .panel-header button:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+    .panel-footer {
+      padding: 24px 28px;
+      border-top: 2px solid var(--border-light);
+      background: #faf8f6;
+    }
 
+    /* ===== ORDER SECTIONS ===== */
     .order-section {
       border: 2px solid var(--border-light);
-      border-radius: 20px;
-      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
       overflow: hidden;
+      background: white;
+      box-shadow: var(--shadow-sm);
     }
     .section-header {
-      padding: 14px 18px;
-      background: #ffffff;
+      padding: 16px 20px;
+      background: #faf8f6;
       border-bottom: 2px solid var(--border-light);
       font-weight: 700;
+      font-size: 15px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      color: var(--text-muted);
     }
-    .section-body { padding: 8px 0; }
+    .section-header i { font-size: 18px; }
+    .section-body { padding: 4px 0; }
     .order-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 18px;
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border-light);
     }
     .order-item:last-child { border-bottom: none; }
-    .item-name { font-weight: 600; font-size: 14px; }
+    .item-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-main);
+    }
     .badge-estado {
-      font-size: 10px;
-      padding: 2px 10px;
-      border-radius: 30px;
-      background: #f3f4f6;
-      color: #4b5563;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: var(--radius-full);
+      background: #e8e5e2;
+      color: var(--text-muted);
       border: 1px solid var(--border-light);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
-    /* CATEGORY TABS */
+    /* ===== CATEGORY TABS ===== */
     .category-tabs {
       display: flex;
-      gap: 8px;
-      margin: 20px 0 20px 0;
+      gap: 10px;
+      margin: 18px 0 22px 0;
       flex-wrap: wrap;
       border-bottom: 2px solid var(--border-light);
-      padding-bottom: 12px;
+      padding-bottom: 14px;
     }
     .cat-btn {
-      padding: 8px 20px;
-      border-radius: 40px;
-      font-size: 13px;
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
       font-weight: 600;
-      background: transparent;
+      background: white;
       border: 1.5px solid var(--border-light);
       cursor: pointer;
       transition: all 0.2s;
       font-family: inherit;
       color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
     }
-    .cat-btn i { margin-right: 6px; font-size: 12px; }
+    .cat-btn i { margin-right: 8px; font-size: 14px; }
     .cat-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: white;
+      box-shadow: 0 4px 12px rgba(120, 1, 21, 0.3);
     }
     .cat-btn:hover:not(.active) {
       background: var(--gray-bg);
       border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
+    /* ===== PRODUCTS ===== */
     .products-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      animation: fadeIn 0.2s ease;
+      gap: 14px;
+      animation: fadeIn 0.25s ease;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .product-card {
       border: 2px solid var(--border-light);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.15s;
+      transition: all 0.2s;
       background: white;
+      box-shadow: var(--shadow-sm);
     }
-    .product-card:hover { border-color: var(--border-strong); background: #fefefe; }
-
-    /* TOAST NOTIFICATION */
-    .toast-notification {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1f2937;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 1100;
-      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
-      transition: transform 0.25s ease;
-      pointer-events: none;
-      border: 1px solid #4b5563;
+    .product-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
     }
-    .toast-notification.show {
-      transform: translateX(-50%) translateY(0);
+    .product-card strong {
+      font-size: 16px;
+      color: var(--text-main);
     }
-    .toast-notification i { font-size: 16px; color: var(--accent); }
-
-    .btn-sm {
-      padding: 6px 14px;
-      border-radius: 40px;
+    .product-card small {
+      color: var(--text-light);
+      font-size: 13px;
+    }
+    .product-card input[type="number"] {
+      width: 70px;
+      border-radius: var(--radius-sm);
       border: 1.5px solid var(--border-light);
-      font-size: 11px;
-      font-weight: 500;
+      text-align: center;
+      padding: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .product-card input[type="number"]:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(120, 1, 21, 0.15);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-sm {
+      padding: 7px 18px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-light);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: white;
+      transition: all 0.2s;
+      color: var(--text-muted);
     }
+    .btn-sm:hover { transform: translateY(-1px); }
     .btn-primary {
       background: var(--primary);
       color: white;
       border: none;
+      box-shadow: 0 4px 12px rgba(120, 1, 21, 0.25);
     }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover { background: var(--primary-hover); box-shadow: 0 6px 20px rgba(120, 1, 21, 0.35); }
     .btn-accent {
       background: var(--accent);
-      color: #2c2412;
+      color: #1a1208;
       border: none;
+      box-shadow: 0 4px 12px rgba(247, 182, 56, 0.3);
     }
-    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-accent:hover { background: var(--accent-dark); box-shadow: 0 6px 20px rgba(247, 182, 56, 0.4); }
     .btn-outline {
       background: transparent;
-      border: 1.5px solid var(--primary);
+      border: 2px solid var(--primary);
       color: var(--primary);
+      font-weight: 700;
     }
-    .btn-outline:hover { background: var(--primary-light); }
-    .btn-light { background: #f3f4f6; border: 1.5px solid var(--border-light); }
-    .btn-light:hover { background: #e5e7eb; }
+    .btn-outline:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .btn-light {
+      background: var(--gray-bg);
+      border: 1.5px solid var(--border-light);
+      color: var(--text-muted);
+    }
+    .btn-light:hover { background: #e8e5e2; border-color: var(--border-strong); }
 
+    /* Botones grandes */
+    .btn-large {
+      padding: 14px 28px;
+      border-radius: var(--radius-full);
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .btn-large:hover { transform: translateY(-2px); }
+
+    /* ===== KITCHEN ===== */
     .kitchen-grid {
       display: flex;
-      gap: 24px;
+      gap: 28px;
       overflow-x: auto;
       align-items: flex-start;
+      padding-bottom: 8px;
     }
     .kitchen-col {
       flex: 1;
-      min-width: 320px;
-      background: transparent;
+      min-width: 340px;
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      border: 2px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
     }
     .col-title {
       font-weight: 700;
       margin-bottom: 20px;
-      font-size: 16px;
+      font-size: 17px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
+      gap: 12px;
+      padding-bottom: 14px;
       border-bottom: 2px solid var(--border-light);
       color: var(--text-main);
     }
+    .col-title i { font-size: 20px; }
     .order-group {
       background: white;
       border: 2px solid var(--border-light);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 18px;
-      transition: border-color 0.1s;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
     }
     .order-group:hover {
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
     }
     .group-header {
       display: flex;
       justify-content: space-between;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       margin-bottom: 14px;
       border-bottom: 2px solid var(--border-light);
       font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
     }
+    .group-header i { color: var(--primary); margin-right: 6px; }
     .product-row {
       display: flex;
       justify-content: space-between;
@@ -398,34 +565,82 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .product-info { flex: 2; font-size: 14px; font-weight: 500; }
+    .product-info {
+      flex: 2;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
     .product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .order-global-btn { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--border-light); }
+    .order-global-btn {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border-light);
+    }
+    .order-global-btn .btn-sm { width: 100%; justify-content: center; }
 
-    /* inputs y selects bordes */
+    /* ===== TOAST ===== */
+    .toast-notification {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1a1f2e;
+      color: white;
+      padding: 14px 32px;
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1100;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      border: 1px solid #3a4050;
+      letter-spacing: 0.2px;
+    }
+    .toast-notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-notification i {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    /* ===== INPUTS & SELECTS ===== */
     input, select {
       border: 1.5px solid var(--border-light);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       font-family: inherit;
+      font-size: 15px;
+      padding: 10px 14px;
+      background: white;
+      color: var(--text-main);
+      transition: all 0.2s;
     }
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(120, 1, 21, 0.12);
     }
 
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 860px) {
-      .main-view { padding: 16px; }
+      .main-view { padding: 18px 16px; }
       .nav-tabs { padding: 0 16px; }
       .kitchen-col { min-width: 280px; }
+      .topbar { padding: 0 16px; height: 64px; }
+      .date-badge { font-size: 12px; padding: 4px 12px; }
+      .logo-text { font-size: 17px; }
     }
     @media (max-width: 680px) {
       .tab-btn span { display: none; }
-      .tab-btn i { margin: 0; font-size: 20px; }
-      .tab-btn { padding: 12px 16px; }
+      .tab-btn i { margin: 0; font-size: 22px; }
+      .tab-btn { padding: 14px 20px; }
+      .panel-side { width: 100vw; max-width: 100vw; }
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
   </style>
 </head>
 <body>
@@ -437,8 +652,8 @@
       <div class="date-badge" id="fechaHora"></div>
     </div>
     <div class="user-area">
-      <i class="fas fa-user-circle" style="font-size: 32px; color: var(--primary);"></i>
-      <span style="font-size: 13px; font-weight: 500;">Staff · Turno</span>
+      <i class="fas fa-user-circle"></i>
+      <span>Staff · Turno</span>
     </div>
   </div>
   <div class="nav-tabs">
@@ -452,7 +667,7 @@
 <div id="paymentPanel" class="panel-side">
   <div class="panel-header">
     <h3><i class="fas fa-receipt"></i> Cobro de Mesa</h3>
-    <button id="closePanelBtn" style="background: none; border: none; font-size: 24px; cursor:pointer;"><i class="fas fa-times"></i></button>
+    <button id="closePanelBtn"><i class="fas fa-times"></i></button>
   </div>
   <div class="panel-body" id="panelBody"></div>
   <div class="panel-footer" id="panelFooter"></div>
@@ -592,19 +807,19 @@
       const g = grupos.get(item.nombre);
       g.cantidad++; g.subtotal += item.precio;
     });
-    let html = `<h4 style="margin-bottom:16px;"><i class="fas fa-table"></i> Mesa ${mesa.numero}</h4><div style="border-top:2px solid var(--border-light);">`;
+    let html = `<h4 style="margin-bottom:18px;font-size:18px;"><i class="fas fa-table" style="color:var(--primary);"></i> Mesa ${mesa.numero}</h4><div style="border-top:2px solid var(--border-light);">`;
     for (let [nombre, data] of grupos.entries()) {
-      html += `<div class="order-item"><div><strong>${nombre}</strong> x${data.cantidad}</div><div>S/ ${data.subtotal.toFixed(2)}</div></div>`;
+      html += `<div class="order-item"><div><strong class="item-name">${nombre}</strong> ×${data.cantidad}</div><div style="font-weight:700;">S/ ${data.subtotal.toFixed(2)}</div></div>`;
     }
-    html += `</div><div style="margin-top:20px; font-size:20px; font-weight:800;">Total: S/ ${calcularTotalMesa(mesa).toFixed(2)}</div>`;
+    html += `</div><div style="margin-top:24px; font-size:22px; font-weight:800; color:var(--text-main);">Total: S/ ${calcularTotalMesa(mesa).toFixed(2)}</div>`;
     document.getElementById("panelBody").innerHTML = html;
     document.getElementById("panelFooter").innerHTML = `
-      <label style="font-weight:500;">Método de pago:</label>
-      <select id="metodoPago" style="margin: 8px 0; padding: 10px; border-radius: 14px; border:1.5px solid var(--border-light); width:100%;">
+      <label style="font-weight:600; font-size:15px; color:var(--text-muted);">Método de pago:</label>
+      <select id="metodoPago" style="margin: 8px 0 4px; padding: 12px 16px; border-radius: var(--radius-sm); border:1.5px solid var(--border-light); width:100%; font-size:15px;">
         <option value="Efectivo">Efectivo</option>
         <option value="Tarjeta">Tarjeta</option>
       </select>
-      <button id="confirmarCobroBtn" class="btn-primary" style="width:100%; padding:12px; border-radius:40px; margin-top:12px;"><i class="fas fa-check-circle"></i> Cobrar y cerrar mesa</button>
+      <button id="confirmarCobroBtn" class="btn-large btn-primary" style="width:100%; margin-top:16px; justify-content:center;"><i class="fas fa-check-circle"></i> Cobrar y cerrar mesa</button>
     `;
     document.getElementById("confirmarCobroBtn")?.addEventListener("click", () => {
       const metodo = document.getElementById("metodoPago").value;
@@ -616,12 +831,12 @@
   // ---------- TABLET VIEWS ----------
   function renderTablet() {
     if (selectedMesaTablet === null) {
-      let html = `<h2 style="margin-bottom: 20px;"><i class="fas fa-tablet-alt"></i> Seleccionar mesa</h2><div class="grid-mesas">`;
+      let html = `<h2 style="margin-bottom: 24px; font-size: 24px; font-weight: 800; color:var(--text-main);"><i class="fas fa-tablet-alt" style="color:var(--primary);"></i> Seleccionar mesa</h2><div class="grid-mesas">`;
       mesas.forEach(m => {
         const estadoLabel = m.ocupada ? "Ocupada" : "Libre";
         const estadoClass = m.ocupada ? "estado-ocupada" : "estado-libre";
         html += `<div class="mesa-card" onclick="seleccionarMesaTablet(${m.numero})">
-                  <i class="fas fa-chair" style="font-size: 24px; color: var(--primary);"></i>
+                  <i class="fas fa-chair"></i>
                   <div class="mesa-num">${m.numero}</div>
                   <div class="estado-badge ${estadoClass}">${estadoLabel}</div>
                 </div>`;
@@ -657,27 +872,27 @@
     const enviados = mesa.items.filter(i => ["cola","preparacion","listo"].includes(i.estadoCocina));
     const entregados = mesa.items.filter(i => i.estadoCocina === "entregado");
     const total = calcularTotalMesa(mesa);
-    let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;"><button class="btn-outline" onclick="volverListaMesas()"><i class="fas fa-arrow-left"></i> Volver</button><h3><i class="fas fa-utensils"></i> Mesa ${selectedMesaTablet}</h3><div></div></div>`;
+    let html = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;"><button class="btn-outline btn-sm" onclick="volverListaMesas()" style="padding:10px 20px;"><i class="fas fa-arrow-left"></i> Volver</button><h3 style="font-size:22px; font-weight:800;"><i class="fas fa-utensils" style="color:var(--primary);"></i> Mesa ${selectedMesaTablet}</h3><div></div></div>`;
     
-    html += `<div class="order-section"><div class="section-header" style="background:#fff7ed;"><i class="fas fa-hourglass-half" style="color:#f59e0b;"></i> Nuevos (pendientes enviar)</div><div class="section-body">`;
+    html += `<div class="order-section"><div class="section-header" style="background:var(--warning-bg);color:var(--warning);"><i class="fas fa-hourglass-half"></i> Nuevos (pendientes enviar)</div><div class="section-body">`;
     const pendGroup = agruparItems(pendientes);
-    if(pendGroup.length===0) html += `<div class="order-item">Sin items nuevos</div>`;
-    pendGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad}</div><div>S/ ${g.subtotal.toFixed(2)}</div></div>`; });
+    if(pendGroup.length===0) html += `<div class="order-item" style="color:var(--text-light);">Sin items nuevos</div>`;
+    pendGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad}</div><div style="font-weight:700;">S/ ${g.subtotal.toFixed(2)}</div></div>`; });
     html += `</div></div>`;
     
-    html += `<div class="order-section"><div class="section-header" style="background:#eff6ff;"><i class="fas fa-truck"></i> Enviados a cocina</div><div class="section-body">`;
+    html += `<div class="order-section"><div class="section-header" style="background:var(--info-bg);color:var(--info);"><i class="fas fa-truck"></i> Enviados a cocina</div><div class="section-body">`;
     const envGroup = agruparItemsConEstados(enviados);
-    if(envGroup.length===0) html += `<div class="order-item">Sin items en cocina</div>`;
-    envGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad} <span class="badge-estado">${g.estado}</span></div><div>S/ ${g.subtotal.toFixed(2)}</div></div>`; });
+    if(envGroup.length===0) html += `<div class="order-item" style="color:var(--text-light);">Sin items en cocina</div>`;
+    envGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad} <span class="badge-estado">${g.estado}</span></div><div style="font-weight:700;">S/ ${g.subtotal.toFixed(2)}</div></div>`; });
     html += `</div></div>`;
     
-    html += `<div class="order-section"><div class="section-header" style="background:#f0fdf4;"><i class="fas fa-check-double"></i> Entregados</div><div class="section-body">`;
+    html += `<div class="order-section"><div class="section-header" style="background:var(--success-bg);color:var(--success);"><i class="fas fa-check-double"></i> Entregados</div><div class="section-body">`;
     const entregGroup = agruparItems(entregados);
-    if(entregGroup.length===0) html += `<div class="order-item">Sin items entregados</div>`;
-    entregGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad}</div><div>S/ ${g.subtotal.toFixed(2)}</div></div>`; });
+    if(entregGroup.length===0) html += `<div class="order-item" style="color:var(--text-light);">Sin items entregados</div>`;
+    entregGroup.forEach(g => { html += `<div class="order-item"><div><span class="item-name">${g.nombre}</span> ×${g.cantidad}</div><div style="font-weight:700;">S/ ${g.subtotal.toFixed(2)}</div></div>`; });
     html += `</div></div>`;
     
-    html += `<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;"><strong style="font-size:18px;">Total: S/ ${total.toFixed(2)}</strong><div><button class="btn-primary" style="padding: 10px 20px; border-radius:40px;" onclick="agregarProductoDesdeOrden()"><i class="fas fa-plus"></i> Agregar</button>${pendientes.length > 0 ? `<button class="btn-accent" style="margin-left: 12px;" onclick="enviarPendientesDesdeTablet()"><i class="fas fa-paper-plane"></i> Enviar (${pendientes.length})</button>` : ''}</div></div>`;
+    html += `<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; flex-wrap:wrap; gap:12px; padding:20px 0; border-top:2px solid var(--border-light);"><strong style="font-size:22px; color:var(--text-main);">Total: S/ ${total.toFixed(2)}</strong><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn-large btn-primary" onclick="agregarProductoDesdeOrden()"><i class="fas fa-plus"></i> Agregar</button>${pendientes.length > 0 ? `<button class="btn-large btn-accent" onclick="enviarPendientesDesdeTablet()"><i class="fas fa-paper-plane"></i> Enviar (${pendientes.length})</button>` : ''}</div></div>`;
     mainContainer.innerHTML = html;
   }
 
@@ -688,8 +903,8 @@
       { id: "bebidas", nombre: "Bebidas", icono: "fa-wine-bottle" },
       { id: "postres", nombre: "Postres", icono: "fa-ice-cream" }
     ];
-    let html = `<button class="btn-outline" onclick="showMenuSelector=false; renderTablet();"><i class="fas fa-arrow-left"></i> Volver a orden</button>
-                <h3 style="margin:20px 0 10px">Agregar productos - Mesa ${selectedMesaTablet}</h3>
+    let html = `<button class="btn-outline btn-sm" onclick="showMenuSelector=false; renderTablet();" style="padding:10px 20px;"><i class="fas fa-arrow-left"></i> Volver a orden</button>
+                <h3 style="margin:22px 0 12px; font-size:20px; font-weight:800;">Agregar productos - Mesa ${selectedMesaTablet}</h3>
                 <div class="category-tabs">`;
     categorias.forEach(cat => {
       html += `<button class="cat-btn ${currentCategory === cat.id ? 'active' : ''}" onclick="cambiarCategoria('${cat.id}')"><i class="fas ${cat.icono}"></i> ${cat.nombre}</button>`;
@@ -711,10 +926,10 @@
     let html = "";
     productos.forEach(prod => {
       html += `<div class="product-card">
-        <div><strong>${prod.nombre}</strong><br><small style="color:var(--text-muted);">${prod.desc}</small><br><span style="font-weight:600;">S/ ${prod.precio.toFixed(2)}</span></div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <input type="number" id="qty_${prod.id}" min="1" value="1" style="width:65px; border-radius:10px; border:1.5px solid var(--border-light); text-align:center; padding:6px;">
-          <button class="btn-primary" onclick="agregarProductoConFeedback(${selectedMesaTablet}, '${prod.id}', document.getElementById('qty_${prod.id}').value, '${prod.nombre}')"><i class="fas fa-cart-plus"></i> Agregar</button>
+        <div><strong>${prod.nombre}</strong><br><small>${prod.desc}</small><br><span style="font-weight:700;font-size:16px;color:var(--primary);">S/ ${prod.precio.toFixed(2)}</span></div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <input type="number" id="qty_${prod.id}" min="1" value="1">
+          <button class="btn-sm btn-primary" onclick="agregarProductoConFeedback(${selectedMesaTablet}, '${prod.id}', document.getElementById('qty_${prod.id}').value, '${prod.nombre}')"><i class="fas fa-cart-plus"></i> Agregar</button>
         </div>
       </div>`;
     });
@@ -739,14 +954,15 @@
     }
   };
 
-  // COCINA - SIN PRECIOS, SOLO NOMBRE + CANTIDAD + BOTONES
+  // COCINA
   function renderCocina() {
     const estados = ["cola", "preparacion", "listo"];
     const titulos = { cola: "Cola de cocina", preparacion: "En preparación", listo: "Listos para entregar" };
     const iconos = { cola: "fa-hourglass-half", preparacion: "fa-fire", listo: "fa-check-circle" };
-    let html = `<div class="kitchen-grid">`;
+    const colores = { cola: "var(--warning)", preparacion: "var(--info)", listo: "var(--success)" };
+    let html = `<h2 style="margin-bottom:24px; font-size:24px; font-weight:800; color:var(--text-main);"><i class="fas fa-fire" style="color:var(--primary);"></i> Panel de Cocina</h2><div class="kitchen-grid">`;
     for(let estado of estados) {
-      html += `<div class="kitchen-col"><div class="col-title"><i class="fas ${iconos[estado]}"></i> ${titulos[estado]}</div>`;
+      html += `<div class="kitchen-col"><div class="col-title" style="color:${colores[estado]};"><i class="fas ${iconos[estado]}"></i> ${titulos[estado]}</div>`;
       const mesasConEstado = mesas.filter(m => m.items.some(i => i.estadoCocina === estado));
       for(let mesa of mesasConEstado) {
         const itemsFiltrados = mesa.items.filter(i => i.estadoCocina === estado);
@@ -774,7 +990,7 @@
         }
         html += `</div>`;
       }
-      if(mesasConEstado.length === 0) html += `<div style="color:var(--text-muted); text-align:center; padding:30px; border:2px dashed var(--border-light); border-radius:20px;">Sin pedidos</div>`;
+      if(mesasConEstado.length === 0) html += `<div style="color:var(--text-light); text-align:center; padding:40px 20px; border:2px dashed var(--border-light); border-radius:var(--radius-md);">Sin pedidos en esta etapa</div>`;
       html += `</div>`;
     }
     html += `</div>`;
@@ -782,13 +998,14 @@
   }
 
   function renderCobros() {
-    let html = `<h2 style="margin-bottom:20px;"><i class="fas fa-credit-card"></i> Gestión de cobros</h2><div class="grid-mesas">`;
+    let html = `<h2 style="margin-bottom:24px; font-size:24px; font-weight:800; color:var(--text-main);"><i class="fas fa-credit-card" style="color:var(--primary);"></i> Gestión de cobros</h2><div class="grid-mesas">`;
     mesas.forEach(m => {
       const estadoClass = m.ocupada ? "estado-ocupada" : "estado-libre";
-      html += `<div class="mesa-card" onclick="${m.ocupada ? `abrirPanelCobro(${m.numero})` : ''}" style="${!m.ocupada ? 'opacity:0.7' : ''}">
-                <i class="fas fa-cash-register"></i>
+      const total = calcularTotalMesa(m);
+      html += `<div class="mesa-card" onclick="${m.ocupada ? `abrirPanelCobro(${m.numero})` : ''}" style="${!m.ocupada ? 'opacity:0.6; cursor:default;' : ''}">
+                <i class="fas fa-cash-register" style="font-size:22px;color:var(--primary);"></i>
                 <div class="mesa-num">${m.numero}</div>
-                <div class="estado-badge ${estadoClass}">${m.ocupada ? "Ocupada" : "Libre"}</div>
+                <div class="estado-badge ${estadoClass}">${m.ocupada ? `S/ ${total.toFixed(2)}` : "Libre"}</div>
               </div>`;
     });
     html += `</div>`;
